@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahulat — Everyday Service</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Fixed Navbar -->
+  <header class="header">
+    <div class="container header-container">
+      <div class="header-left">
+        <a href="#home" class="logo">
+          <span class="logo-circles" aria-hidden="true">
+            <span class="circle-green"></span>
+            <span class="circle-blue"></span>
+          </span>
+          <span>Sahulat</span>
+        </a>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+        <label for="nav-toggle" class="menu-btn">&#9776;</label>
+
+        <nav class="nav">
+          <a href="#home" class="active">Home</a>
+          <a href="#providers">Providers</a>
+          <a href="#profile-modal">Profile</a>
+          <a href="#booking">Booking</a>
+          <a href="#my-bookings">My Bookings</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <a href="#booking" class="btn-primary">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Landing Page Hero & 4 Category Cards -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">Trusted Local Platform</span>
+          <h1>Sahulat Services</h1>
+          <h2>Everyday Essentials Made Easy!</h2>
+          <p>Find trusted professionals, manage health &amp; bills, and book reliable services quickly.</p>
+
+          <form class="hero-search" action="#providers" method="get">
+            <input type="search" name="q" placeholder="Search services (home, health, bills, education)..." aria-label="Search services">
+            <button type="submit">Search</button>
+          </form>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <img
+              src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80"
+              alt="Modern home and neighborhood services"
+              class="hero-photo"
+            >
+            <div class="stat-pill">
+              <span class="pulse-dot"></span>
+              <span>Verified Local Experts & Instant Booking</span>
+            </div>
+            <p class="stack-quote">From home repairs and health care to utility top-ups and tutoring — everything in one place.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Service Category Cards with Pictures -->
+      <div class="container categories-wrap">
+        <div class="category-grid">
+          <a href="#providers" class="cat-card">
+            <img
+              src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80"
+              alt="Home Services"
+              class="cat-img"
+            >
+            <div class="cat-body">
+              <h3>Home Services</h3>
+              <p>Cleaning, plumbing, electrical &amp; painting</p>
+            </div>
+          </a>
+
+          <a href="#providers" class="cat-card">
+            <img
+              src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80"
+              alt="Health Services"
+              class="cat-img"
+            >
+            <div class="cat-body">
+              <h3>Health</h3>
+              <p>Doctor visits, lab tests &amp; home care</p>
+            </div>
+          </a>
+
+          <a href="#providers" class="cat-card">
+            <img
+              src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80"
+              alt="Bills and Top-ups"
+              class="cat-img"
+            >
+            <div class="cat-body">
+              <h3>Bills &amp; Top-ups</h3>
+              <p>Utility payments &amp; mobile recharges</p>
+            </div>
+          </a>
+
+          <a href="#providers" class="cat-card">
+            <img
+              src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80"
+              alt="Education Services"
+              class="cat-img"
+            >
+            <div class="cat-body">
+              <h3>Education</h3>
+              <p>Home &amp; online tutors for all grades</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Provider Listing with Provider Pictures -->
+    <section id="providers" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Provider Listing</h2>
+            <p class="section-subtitle">Explore service providers by category and service area</p>
+          </div>
+
+          <div class="filters">
+            <select id="categoryFilter" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="home">Home Services</option>
+              <option value="health">Health</option>
+              <option value="bills">Bills &amp; Top-ups</option>
+              <option value="education">Education</option>
+            </select>
+
+            <select id="areaFilter" aria-label="Filter by area">
+              <option value="all">All Areas</option>
+              <option value="dha">DHA</option>
+              <option value="clifton">Clifton</option>
+              <option value="pechs">PECHS</option>
+              <option value="gulshan">Gulshan-e-Iqbal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="provider-grid">
+          <article class="provider-card">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80"
+                alt="Ali Khan — Master Plumber"
+                class="provider-img"
+              >
+              <div class="card-top">
+                <span class="service-tag">Home Services</span>
+                <span class="verified-badge">&#10003; Verified</span>
+              </div>
+              <h3 class="provider-name">Ali Khan</h3>
+              <p class="provider-role">Master Plumber &amp; Home Maintenance</p>
+              <div class="provider-rating">&#9733; 4.8 (120 reviews)</div>
+              <div class="area-chips">
+                <span class="area-chip">DHA</span>
+                <span class="area-chip">Clifton</span>
+                <span class="area-chip">PECHS</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="#profile-modal" class="btn-secondary">View Profile</a>
+              <a href="#booking" class="btn-primary">Book Now</a>
+            </div>
+          </article>
+
+          <article class="provider-card">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80"
+                alt="Ayesha Services — Home Cleaning"
+                class="provider-img"
+              >
+              <div class="card-top">
+                <span class="service-tag">Home Services</span>
+                <span class="verified-badge">&#10003; Verified</span>
+              </div>
+              <h3 class="provider-name">Ayesha Services</h3>
+              <p class="provider-role">Home &amp; Office Deep Cleaning</p>
+              <div class="provider-rating">&#9733; 4.7 (98 reviews)</div>
+              <div class="area-chips">
+                <span class="area-chip">DHA</span>
+                <span class="area-chip">Gulshan-e-Iqbal</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="#profile-modal" class="btn-secondary">View Profile</a>
+              <a href="#booking" class="btn-primary">Book Now</a>
+            </div>
+          </article>
+
+          <article class="provider-card">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80"
+                alt="Dr. Sana Care Clinic"
+                class="provider-img"
+              >
+              <div class="card-top">
+                <span class="service-tag">Health</span>
+                <span class="verified-badge">&#10003; Verified</span>
+              </div>
+              <h3 class="provider-name">Dr. Sana Care Clinic</h3>
+              <p class="provider-role">Home Nursing &amp; Lab Sample Collection</p>
+              <div class="provider-rating">&#9733; 4.9 (154 reviews)</div>
+              <div class="area-chips">
+                <span class="area-chip">Clifton</span>
+                <span class="area-chip">DHA</span>
+                <span class="area-chip">PECHS</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="#profile-modal" class="btn-secondary">View Profile</a>
+              <a href="#booking" class="btn-primary">Book Now</a>
+            </div>
+          </article>
+
+          <article class="provider-card">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=600&q=80"
+                alt="Sahulat Pay Desk"
+                class="provider-img"
+              >
+              <div class="card-top">
+                <span class="service-tag">Bills &amp; Top-ups</span>
+                <span class="verified-badge">&#10003; Verified</span>
+              </div>
+              <h3 class="provider-name">Sahulat Pay Desk</h3>
+              <p class="provider-role">Utility Bill &amp; Mobile Top-up Desk</p>
+              <div class="provider-rating">&#9733; 4.6 (84 reviews)</div>
+              <div class="area-chips">
+                <span class="area-chip">DHA</span>
+                <span class="area-chip">Clifton</span>
+                <span class="area-chip">Gulshan-e-Iqbal</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="#profile-modal" class="btn-secondary">View Profile</a>
+              <a href="#booking" class="btn-primary">Book Now</a>
+            </div>
+          </article>
+
+          <article class="provider-card">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80"
+                alt="Bilal Academy Tutoring"
+                class="provider-img"
+              >
+              <div class="card-top">
+                <span class="service-tag">Education</span>
+                <span class="verified-badge">&#10003; Verified</span>
+              </div>
+              <h3 class="provider-name">Bilal Academy</h3>
+              <p class="provider-role">Math, Science &amp; Exam Prep Tutor</p>
+              <div class="provider-rating">&#9733; 4.9 (112 reviews)</div>
+              <div class="area-chips">
+                <span class="area-chip">PECHS</span>
+                <span class="area-chip">Gulshan-e-Iqbal</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="#profile-modal" class="btn-secondary">View Profile</a>
+              <a href="#booking" class="btn-primary">Book Now</a>
+            </div>
+          </article>
+
+          <article class="provider-card">
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80"
+                alt="Usman Electric Services"
+                class="provider-img"
+              >
+              <div class="card-top">
+                <span class="service-tag">Home Services</span>
+                <span class="unverified-badge">Standard</span>
+              </div>
+              <h3 class="provider-name">Usman Electric</h3>
+              <p class="provider-role">Wiring, Breakers &amp; UPS Setup</p>
+              <div class="provider-rating">&#9733; 4.5 (67 reviews)</div>
+              <div class="area-chips">
+                <span class="area-chip">Clifton</span>
+                <span class="area-chip">PECHS</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="#profile-modal" class="btn-secondary">View Profile</a>
+              <a href="#booking" class="btn-primary">Book Now</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Provider Profile Modal (:target) with Banner Picture -->
+    <div id="profile-modal" class="modal-overlay">
+      <div class="modal-card">
+        <a href="#providers" class="modal-close" aria-label="Close modal">&times;</a>
+
+        <img
+          src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80"
+          alt="Ali Khan Profile Banner"
+          class="modal-banner"
+        >
+
+        <div class="modal-header">
+          <div>
+            <span class="service-tag">Home Services</span>
+            <h3>Ali Khan</h3>
+            <p class="provider-role">Plumber &amp; Home Maintenance Specialist</p>
+          </div>
+          <span class="verified-badge">&#10003; Verified</span>
+        </div>
+
+        <p class="modal-bio">
+          Experienced technician handling pipe leaks, bathroom fittings, geysers, and water tank setups with neat and punctual service.
+        </p>
+
+        <div class="modal-details">
+          <div class="detail-box">
+            <span class="detail-label">Experience</span>
+            <strong>5+ Years</strong>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">Price Range</span>
+            <strong>PKR 1,500 - 4,500</strong>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">Rating</span>
+            <strong>&#9733; 4.8 (120)</strong>
+          </div>
+        </div>
+
+        <div class="modal-areas">
+          <span class="detail-label">Areas Served:</span>
+          <div class="area-chips">
+            <span class="area-chip">DHA</span>
+            <span class="area-chip">Clifton</span>
+            <span class="area-chip">PECHS</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#providers" class="btn-secondary">Close</a>
+          <a href="#booking" class="btn-primary">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Booking Form  -->
+    <section id="booking" class="section section-alt booking-bg-section">
+      <div class="container booking-layout">
+        <div class="booking-info">
+          <h2 class="section-title">Booking Form</h2>
+          <p class="section-subtitle">Fill out all required fields. Invalid fields highlight in red; completed valid fields highlight in green.</p>
+          <img
+            src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=700&q=80"
+            alt="Schedule and appointment planning"
+            class="booking-side-img"
+          >
+          <ul class="booking-perks">
+            <li>&#10003; Transparent PKR price estimates</li>
+            <li>&#10003; Verified service providers</li>
+            <li>&#10003; Flexible daily time slots</li>
+          </ul>
+        </div>
+
+        <form class="booking-form" action="#booking-confirmed" method="get">
+          <div id="booking-confirmed" class="alert-success">
+            <strong>Success!</strong> Your booking request has been submitted. Review it under <em>My Bookings</em>.
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name *</label>
+              <input type="text" id="name" name="name" placeholder="Enter your full name" minlength="3" required>
+              <small class="field-feedback">At least 3 characters required.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone *</label>
+              <input type="tel" id="phone" name="phone" placeholder="03001234567" pattern="03[0-9]{9}" required>
+              <small class="field-feedback">Use 11-digit format: 03XXXXXXXXX.</small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="area">Area *</label>
+              <select id="area" name="area" required>
+                <option value="">Select Area</option>
+                <option value="DHA">DHA</option>
+                <option value="Clifton">Clifton</option>
+                <option value="PECHS">PECHS</option>
+                <option value="Gulshan-e-Iqbal">Gulshan-e-Iqbal</option>
+              </select>
+              <small class="field-feedback">Please select your area.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date *</label>
+              <input type="date" id="date" name="date" min="2026-12-06" required>
+              <small class="field-feedback">Choose today or an upcoming date.</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="slot">Time Slot *</label>
+            <select id="slot" name="slot" required>
+              <option value="">Select Time Slot</option>
+              <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+              <option value="11:00 AM - 01:00 PM">11:00 AM - 01:00 PM</option>
+              <option value="02:00 PM - 04:00 PM">02:00 PM - 04:00 PM</option>
+              <option value="04:00 PM - 06:00 PM">04:00 PM - 06:00 PM</option>
+            </select>
+            <small class="field-feedback">Select a preferred time slot.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Notes *</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Write address and service details (min 10 characters)..." minlength="10" required></textarea>
+            <small class="field-feedback">Minimum 10 characters required.</small>
+          </div>
+
+          <button type="submit" class="btn-primary btn-full">Confirm Booking</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. My Bookings with Status Chips -->
+    <section id="my-bookings" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">My Bookings</h2>
+            <p class="section-subtitle">Booking status overview: Pending, Confirmed, Completed, and Cancelled</p>
+          </div>
+        </div>
+
+        <div class="bookings-grid">
+          <div class="booking-item">
+            <div class="booking-item-top">
+              <div>
+                <h3>Home Services &mdash; Ali Khan</h3>
+                <p class="muted-text">Ayesha Khan &bull; 03001234567</p>
+              </div>
+              <span class="status-chip status-pending">Pending</span>
+            </div>
+            <div class="booking-meta">
+              <span><strong>Area:</strong> DHA</span>
+              <span><strong>Date:</strong> 2026-12-08</span>
+              <span class="full-span"><strong>Time Slot:</strong> 09:00 AM - 11:00 AM</span>
+            </div>
+            <p class="booking-notes"><strong>Notes:</strong> Kitchen sink pipe leak repair and tap replacement.</p>
+          </div>
+
+          <div class="booking-item">
+            <div class="booking-item-top">
+              <div>
+                <h3>Health &mdash; Dr. Sana Care Clinic</h3>
+                <p class="muted-text">Bilal Ahmed &bull; 03219876543</p>
+              </div>
+              <span class="status-chip status-confirmed">Confirmed</span>
+            </div>
+            <div class="booking-meta">
+              <span><strong>Area:</strong> Clifton</span>
+              <span><strong>Date:</strong> 2026-12-09</span>
+              <span class="full-span"><strong>Time Slot:</strong> 11:00 AM - 01:00 PM</span>
+            </div>
+            <p class="booking-notes"><strong>Notes:</strong> Morning home blood sample collection requested.</p>
+          </div>
+
+          <div class="booking-item">
+            <div class="booking-item-top">
+              <div>
+                <h3>Education &mdash; Bilal Academy</h3>
+                <p class="muted-text">Sana Tariq &bull; 03335551234</p>
+              </div>
+              <span class="status-chip status-completed">Completed</span>
+            </div>
+            <div class="booking-meta">
+              <span><strong>Area:</strong> PECHS</span>
+              <span><strong>Date:</strong> 2026-12-03</span>
+              <span class="full-span"><strong>Time Slot:</strong> 04:00 PM - 06:00 PM</span>
+            </div>
+            <p class="booking-notes"><strong>Notes:</strong> Mathematics &amp; physics trial tutoring session completed.</p>
+          </div>
+
+          <div class="booking-item">
+            <div class="booking-item-top">
+              <div>
+                <h3>Bills &amp; Top-ups &mdash; Sahulat Pay Desk</h3>
+                <p class="muted-text">Usman Farooq &bull; 03124448899</p>
+              </div>
+              <span class="status-chip status-cancelled">Cancelled</span>
+            </div>
+            <div class="booking-meta">
+              <span><strong>Area:</strong> Gulshan-e-Iqbal</span>
+              <span><strong>Date:</strong> 2026-12-05</span>
+              <span class="full-span"><strong>Time Slot:</strong> 02:00 PM - 04:00 PM</span>
+            </div>
+            <p class="booking-notes"><strong>Notes:</strong> Cancelled duplicate bill payment request.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <!-- Column 1: Company -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Company</h3>
+        <ul class="footer-list">
+          <li><a href="#home">&rsaquo; Home</a></li>
+          <li><a href="#providers">&rsaquo; Providers</a></li>
+          <li><a href="#booking">&rsaquo; Booking</a></li>
+          <li><a href="#my-bookings">&rsaquo; My Bookings</a></li>
+          <li><a href="#profile-modal">&rsaquo; Provider Profile</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2: Contact -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Contact</h3>
+        <ul class="footer-contact-list">
+          <li><span>&#128205;</span><span>Karachi, Pakistan</span></li>
+          <li><span>&#9742;</span><span>+92 300 1234567</span></li>
+          <li><span>&#9993;</span><span>support@sahulat.pk</span></li>
+        </ul>
+        <div class="social-row">
+          <a href="#home" aria-label="Twitter">𝕏</a>
+          <a href="#home" aria-label="Facebook">f</a>
+          <a href="#home" aria-label="YouTube">&#9654;</a>
+          <a href="#home" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <!-- Column 3: Opening -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Opening</h3>
+        <div class="opening-block">
+          <p class="opening-days">Monday - Saturday</p>
+          <p class="opening-time">09AM - 09PM</p>
+        </div>
+        <div class="opening-block">
+          <p class="opening-days">Sunday</p>
+          <p class="opening-time">10AM - 08PM</p>
+        </div>
+      </div>
+
+      <!-- Column 4: -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Newsletter</h3>
+        <p class="newsletter-copy">Get updates on new service providers, seasonal offers, and home care tips.</p>
+        <form class="newsletter-form" action="#newsletter-subscribed" method="get">
+          <input type="email" name="email" placeholder="Your email" aria-label="Your email" required>
+          <button type="submit">SIGNUP</button>
+        </form>
+        <p id="newsletter-subscribed" class="newsletter-note">Subscribed to Sahulat updates.</p>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="footer-bottom">
+      <p>&copy; <span>Sahulat</span>, All Right Reserved. Designed with HTML &amp; CSS.</p>
+      <div class="footer-bottom-links">
+        <a href="#home">Home</a>
+        <span>|</span>
+        <a href="#providers">Providers</a>
+        <span>|</span>
+        <a href="#booking">Booking</a>
+        <span>|</span>
+        <a href="#my-bookings">My Bookings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
